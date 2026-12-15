@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jaga Sungai</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+
+<!-- ===== state anggota (tanpa JS): checkbox tersembunyi + daftar penghitung ===== -->
+<input type="checkbox" id="q1" hidden><input type="checkbox" id="x1" hidden>
+<input type="checkbox" id="q2" hidden><input type="checkbox" id="x2" hidden>
+<input type="checkbox" id="q3" hidden><input type="checkbox" id="x3" hidden>
+<input type="checkbox" id="q4" hidden><input type="checkbox" id="x4" hidden>
+<input type="checkbox" id="q5" hidden><input type="checkbox" id="x5" hidden>
+<input type="checkbox" id="q6" hidden><input type="checkbox" id="x6" hidden>
+<input type="checkbox" id="q7" hidden><input type="checkbox" id="x7" hidden>
+<input type="checkbox" id="q8" hidden><input type="checkbox" id="x8" hidden>
+<input type="checkbox" id="q9" hidden><input type="checkbox" id="x9" hidden>
+<input type="checkbox" id="q10" hidden><input type="checkbox" id="x10" hidden>
+<div class="reg" aria-hidden="true"><i class="r1"></i><i class="r2"></i><i class="r3"></i><i class="r4"></i><i class="r5"></i><i class="r6"></i><i class="r7"></i><i class="r8"></i><i class="r9"></i><i class="r10"></i></div>
+
+<!-- ========== Halaman Login ========== -->
+<section id="login" class="page">
+  <img class="logo" src="img/logo.png" alt="Jaga Sungai">
+  <h2>Selamat Datang!</h2>
+  <p class="c">Mari Jaga sungai bersama</p>
+
+  <input type="radio" name="peran" id="lw" checked hidden>
+  <input type="radio" name="peran" id="lk" hidden>
+  <div class="tab peran-tab">
+    <label for="lw">👤 Warga</label>
+    <label for="lk">👥 Komunitas</label>
+  </div>
+
+  <!-- login warga -->
+  <div class="peran p-warga">
+    <form action="#home">
+      <label class="input">✉<input required placeholder="Email atau Nomor HP"></label>
+      <label class="input">🔒︎<input required type="password" placeholder="Password"></label>
+      <button class="btn">Masuk</button>
+    </form>
+    <p class="c abu">Atau</p>
+    <a class="btn putih" href="#home"><b class="g">G</b> Masuk dengan Google</a>
+    <p class="c kecil">Belum punya akun? <a href="#daftar">Daftar</a></p>
+  </div>
+
+  <!-- login pengelola komunitas -->
+  <div class="peran p-komunitas">
+    <div class="note">👥 Khusus pengelola komunitas. Kelola postingan, kegiatan, dan anggota komunitas Anda.</div>
+    <form action="#kdash">
+      <label class="input">🏷<input required placeholder="Email komunitas"></label>
+      <label class="input">🔒︎<input required type="password" placeholder="Password pengelola"></label>
+      <button class="btn">Masuk sebagai Komunitas</button>
+    </form>
+    <p class="c kecil">Komunitas belum terdaftar? Hubungi admin Jaga Sungai.</p>
+  </div>
+  <img class="dasar" src="img/ombak.png" alt="">
+</section>
+
+<!-- ========== Daftar Akun ========== -->
+<section id="daftar" class="page">
+  <h3><a href="#login">←</a>Daftar Akun</h3>
+  <form action="#login">
+    <label class="input">👤<input required placeholder="Nama lengkap"></label>
+    <label class="input">✉<input required type="email" placeholder="Email"></label>
+    <label class="input">🔒︎<input required type="password" minlength="6" placeholder="Password"></label>
+    <button class="btn">Daftar</button>
+  </form>
+</section>
+
+<!-- ========== Halaman utama ========== -->
+<section id="home" class="page">
+  <header>
+    <img class="bulat" src="img/profil.png" alt="">
+    <div><b>Hallo, Putra!</b><small>Jaga sungai kita bersama ›</small></div>
+    <span class="ikon">🔔</span>
+  </header>
+  <div class="kondisi">
+    <span>Kondisi Sungai Saat Ini</span>
+    <h1>Baik <i>✓</i></h1>
+    <small>pH 7.2 &nbsp;|&nbsp; Kec. Dayeuhkolot</small>
+  </div>
+  <div class="ringkas">
+    <div><b>12</b><small>Laporan</small></div>
+    <div><b>3</b><small>Komunitas</small></div>
+    <div><b>250</b><small>Poin</small></div>
+  </div>
+  <h4>Menu Utama</h4>
+  <div class="menu">
+    <a href="#lapor"><i>📢</i>Lapor<br>Pencemaran</a>
+    <a href="#peta"><i>📍</i>Peta<br>Sungai</a>
+    <a href="#air"><i>📊</i>Pantau<br>Kualitas Air</a>
+    <a href="#tips"><i>🌱</i>Tips<br>Menjaga Sungai</a>
+  </div>
+  <h4>Informasi Terbaru <a href="#komunitas">Lihat Semua ›</a></h4>
+  <div class="kartu berita">
+    <img src="img/OIP.webp" alt="kegiatan tahun baru">
+    <div><b>Aksi Bersih sungai sambut Tahun baru</b><small>13 Des 2026</small></div>
+  </div>
+</section>
+
+<!-- ========== pantau kualitas air ========== -->
+<section id="air" class="page">
+  <h3><a href="#home">←</a>Pantau Kualitas Air</h3>
+  <div class="kondisi">
+    <span>Kec. Dayeuhkolot </span>
+    <h1>pH 7.2</h1>
+    <small>Status: Baik</small>
+  </div>
+</section>
+
+<!-- ========== tips menjaga sungai ========== -->
+<section id="tips" class="page">
+  <h3><a href="#home">←</a>Tips Menjaga Sungai</h3>
+  <article>Jangan membuang sampah ke sungai.</article>
+  <article>Kurangi penggunaan plastik sekali pakai.</article>
+  <article>Jangan buang minyak jelantah ke saluran air.</article>
+  <article>Ikut kerja bakti membersihkan sungai.</article>
+</section>
+
+<!-- ========== lapor pencemaran ========== -->
+<section id="lapor" class="page">
+  <h3><a href="#home">←</a>Lapor Pencemaran</h3>
+  <img class="penuh" src="img/WhatsApp Image 2026-12-14 at 00.15.06.jpeg" alt="">
+  <h4 class="c">Ambil Foto<br>Lokasi Pencemaran</h4>
+  <p class="c kecil">atau pilih dari galeri</p>
+  <a class="btn" href="#form"> Ambil Foto</a>
+  <a class="btn putih" href="#form"> Pilih dari Galeri</a>
+  <div class="note">ℹ️ Pastikan lokasi dan kondisi pencemaran terlihat jelas.</div>
+  <img class="dasar" src="img/ombak.png" alt="">
+</section>
+
+<!-- ========== formulir laporan ========== -->
+<section id="form" class="page">
+  <h3><a href="#lapor">←</a>Formulir Laporan</h3>
+  <div class="foto"><img src="img/cara-mengatasi-pencemaran-air.jpg" alt="Foto laporan"><a href="#lapor">✕</a></div>
+  <form action="#terkirim">
+    <input class="pilih" type="file" accept="image/*" required>
+    <h4>📍 Lokasi</h4>
+    <input class="pilih" required placeholder="Tulis lokasi kejadian">
+    <h4>💧 Jenis Pencemaran</h4>
+    <select class="pilih" required>
+      <option value="">Pilih Jenis</option>
+      <option>Sampah</option>
+      <option>Limbah industri</option>
+      <option>Limbah rumah tangga</option>
+      <option>Minyak</option>
+    </select>
+    <h4>📄 Deskripsi</h4>
+    <textarea class="pilih" rows="3" placeholder="Tambahkan keterangan...."></textarea>
+    <button class="btn">➤ Kirim Laporan</button>
+  </form>
+</section>
+
+<!-- ========== laporan terkirim ========== -->
+<section id="terkirim" class="page">
+  <h2>✅ Laporan terkirim</h2>
+  <p class="c">Terima kasih sudah ikut menjaga sungai.</p>
+  <a class="btn" href="#home">Kembali ke Beranda</a>
+</section>
+
+<!-- ========== peta sungai ========== -->
+<section id="peta" class="page">
+  <h3><a href="#home">←</a>Peta Sungai</h3>
+  <input type="radio" name="f" id="fs" checked hidden>
+  <input type="radio" name="f" id="fb" hidden>
+  <input type="radio" name="f" id="fc" hidden>
+  <div class="tab">
+    <label for="fs">Semua</label>
+    <label for="fb">Baik</label>
+    <label for="fc">Tercemar</label>
+  </div>
+  <div id="map"></div>
+</section>
+
+<!-- ========== komunitas ========== -->
+<section id="komunitas" class="page">
+  <h3><a href="#home">←</a>Komunitas</h3>
+  <input type="radio" name="t" id="tp" checked hidden>
+  <input type="radio" name="t" id="tk" hidden>
+  <div class="tab">
+    <label for="tp">Komunitas</label>
+    <label for="tk">Kegiatan</label>
+  </div>
+  <div id="pos">
+    <article>
+      <div class="akun"><img class="bulat" src="img/pandawara.png" alt=""><div><b>Pandawara Group</b><small>2 Jam lalu</small></div></div>
+      <p>Kalo bukan dimulai dari kita lalu siapa lagi ! <a>#Pedulilingkungan</a></p>
+      <img class="penuh r" src="img/kegiatan.jpg" alt="">
+      <div class="aksi"><span>♡ 24k</span><span>💬 798</span><span class="bagi"></span></div>
+    </article>
+    <article>
+      <div class="akun"><img class="bulat" src="img/bandungkomunitas.jpg" alt=""><div><b>Buat Bandung bersih Group</b><small>7 Jam lalu</small></div></div>
+      <p>Setiap hari sungai mengalir memberikan kehidupan bagi manusia, hewan, dan tumbuhan. Namun, kini banyak sungai yang terluka akibat sampah dan pencemaran dari tangan kita sendiri.</p>
+    </article>
+  </div>
+  <div id="keg" class="kartu berita">
+    <img src="img/OIP.webp" alt="">
+    <div><b>Aksi Bersih sungai sambut Tahun baru</b><small>13 Des 2026</small></div>
+  </div>
+</section>
+
+<!-- ========== 11. profil ========== -->
+<section id="profil" class="page">
+  <span class="ikon kanan">⚙️</span>
+  <img class="pp" src="img/profil.png" alt="">
+  <h2>Putra Malakas</h2>
+  <p class="c kecil">Putraanugrah@gmail.com</p>
+  <div class="level">
+    <img src="img/bronze.png" alt="">
+    <div><b>Level Peduli Sungai</b><h2>Bronze</h2><progress value="250" max="1000"></progress><small>250 / 1.000 poin</small></div>
+  </div>
+  <ul class="ikonprofil">
+    <li><a href="#riwayat">📋 Riwayat Laporan</a></li>
+    <li><a href="#bantuan">❓ Pusat Bantuan</a></li>
+    <li><a href="#tentang">ℹ️ Tentang Aplikasi</a></li>
+    <li><a href="#login">↪ Keluar</a></li>
+  </ul>
+  <img class="dasar" src="img/ombak.png" alt="">
+</section>
+
+<!-- ========== riwayat laporan ========== -->
+<section id="riwayat" class="page">
+  <h3><a href="#profil">←</a>Riwayat Laporan</h3>
+  <article><b>Sampah</b><p>tumpukan sampah di pinggir sungai.</p><small class="badge proses">Status: diproses</small></article>
+  <article><b>Limbah rumah tangga</b><p>air berbusa di dekat jembatan.</p><small class="badge selesai">Status: selesai</small></article>
+</section>
+
+<!-- ========== pusat bantuan ========== -->
+<section id="bantuan" class="page">
+  <h3><a href="#profil">←</a>Pusat Bantuan</h3>
+  <p>Pertanyaan yang sering diajukan</p>
+  <details><summary>Bagaimana cara melapor?</summary><p>Buka Lapor Pencemaran, ambil foto, isi formulir, lalu tekan Kirim Laporan.</p></details>
+  <details><summary>Apa arti warna pada peta?</summary><p>Hijau berarti sungai bersih, merah berarti tercemar, dan biru adalah lokasi Anda.</p></details>
+  <details><summary>Mengapa lokasi saya tidak muncul?</summary><p>Aktifkan GPS dan izinkan akses lokasi pada browser.</p></details>
+  <details><summary>Bagaimana mendapat poin?</summary><p>Poin Peduli Sungai direncanakan bertambah dari setiap laporan yang valid.</p></details>
+  <details><summary>Lupa password?</summary><p>Fitur atur ulang password belum tersedia pada versi ini.</p></details>
+  <div class="note">📧 Butuh bantuan lain? Hubungi bantuan@example.com</div>
+</section>
+
+<!-- ========== info aplikasi ========== -->
+<section id="tentang" class="page">
+  <h3><a href="#profil">←</a>Info Aplikasi</h3>
+  <img class="logo" src="img/logo.png" alt="Jaga Sungai">
+  <p class="c">Versi 1.0</p>
+  <article>Jaga Sungai membantu warga melaporkan dan memantau pencemaran sungai di lingkungannya.</article>
+  <article>
+    <b>Fitur utama</b>
+    <p>Lapor pencemaran, peta sungai, pantau kualitas air, tips, dan komunitas.</p>
+  </article>
+  <article>
+    <b>Tujuan</b>
+    <p>Mengajak masyarakat peduli terhadap kebersihan dan kelestarian sungai.</p>
+  </article>
+</section>
+
+<!-- ================================================= -->
+<!-- ============== AREA PENGELOLA KOMUNITAS ========= -->
+<!-- ================================================= -->
+
+<!-- ========== daftar anggota ========== -->
+<section id="kanggota" class="page">
+  <h3><a href="#kdash">←</a>Anggota Komunitas</h3>
+  <div class="total"><span>Total anggota</span><b class="jml"></b></div>
+  <p class="kecil abu">Tekan <b>Keluarkan</b> untuk mengeluarkan anggota dari komunitas.</p>
+  <ul class="anggota">
+    <li class="mbr m1">
+      <div class="baris"><span class="avatar a1">R</span><div><b>Rizky Pratama</b><small>Bergabung 12 Agu 2026</small></div><span class="badge selesai">Aktif</span><label for="q1" class="keluar">Keluarkan</label></div>
+      <div class="konfirm"><span>Keluarkan <b>Rizky Pratama</b> dari komunitas?</span><label for="x1" class="ya">Ya</label><label for="q1" class="batal">Batal</label></div>
+    </li>
+    <li class="mbr m2">
+      <div class="baris"><span class="avatar a2">S</span><div><b>Siti Nurhaliza</b><small>Bergabung 3 Sep 2026</small></div><span class="badge selesai">Aktif</span><label for="q2" class="keluar">Keluarkan</label></div>
+      <div class="konfirm"><span>Keluarkan <b>Siti Nurhaliza</b> dari komunitas?</span><label for="x2" class="ya">Ya</label><label for="q2" class="batal">Batal</label></div>
+    </li>
+    <li class="mbr m3">
+      <div class="baris"><span class="avatar a3">B</span><div><b>Budi Santoso</b><small>Bergabung 21 Sep 2026</small></div><span class="badge selesai">Aktif</span><label for="q3" class="keluar">Keluarkan</label></div>
+      <div class="konfirm"><span>Keluarkan <b>Budi Santoso</b> dari komunitas?</span><label for="x3" class="ya">Ya</label><label for="q3" class="batal">Batal</label></div>
+    </li>
+    <li class="mbr m4">
+      <div class="baris"><span class="avatar a4">D</span><div><b>Dewi Lestari</b><small>Bergabung 2 Okt 2026</small></div><span class="badge selesai">Aktif</span><label for="q4" class="keluar">Keluarkan</label></div>
+      <div class="konfirm"><span>Keluarkan <b>Dewi Lestari</b> dari komunitas?</span><label for="x4" class="ya">Ya</label><label for="q4" class="batal">Batal</label></div>
+    </li>
+    <li class="mbr m5">
+      <div class="baris"><span class="avatar a5">A</span><div><b>Andi Wijaya</b><small>Bergabung 15 Okt 2026</small></div><span class="badge selesai">Aktif</span><label for="q5" class="keluar">Keluarkan</label></div>
+      <div class="konfirm"><span>Keluarkan <b>Andi Wijaya</b> dari komunitas?</span><label for="x5" class="ya">Ya</label><label for="q5" class="batal">Batal</label></div>
+    </li>
+    <li class="mbr m6">
+      <div class="baris"><span class="avatar a6">P</span><div><b>Putri Ayu</b><small>Bergabung 30 Okt 2026</small></div><span class="badge selesai">Aktif</span><label for="q6" class="keluar">Keluarkan</label></div>
+      <div class="konfirm"><span>Keluarkan <b>Putri Ayu</b> dari komunitas?</span><label for="x6" class="ya">Ya</label><label for="q6" class="batal">Batal</label></div>
+    </li>
+    <li class="mbr m7">
+      <div class="baris"><span class="avatar a7">F</span><div><b>Fajar Nugroho</b><small>Bergabung 11 Nov 2026</small></div><span class="badge proses">Baru</span><label for="q7" class="keluar">Keluarkan</label></div>
+      <div class="konfirm"><span>Keluarkan <b>Fajar Nugroho</b> dari komunitas?</span><label for="x7" class="ya">Ya</label><label for="q7" class="batal">Batal</label></div>
+    </li>
+    <li class="mbr m8">
+      <div class="baris"><span class="avatar a8">R</span><div><b>Rina Marlina</b><small>Bergabung 24 Nov 2026</small></div><span class="badge proses">Baru</span><label for="q8" class="keluar">Keluarkan</label></div>
+      <div class="konfirm"><span>Keluarkan <b>Rina Marlina</b> dari komunitas?</span><label for="x8" class="ya">Ya</label><label for="q8" class="batal">Batal</label></div>
+    </li>
+    <li class="mbr m9">
+      <div class="baris"><span class="avatar a9">A</span><div><b>Agus Salim</b><small>Bergabung 5 Des 2026</small></div><span class="badge proses">Baru</span><label for="q9" class="keluar">Keluarkan</label></div>
+      <div class="konfirm"><span>Keluarkan <b>Agus Salim</b> dari komunitas?</span><label for="x9" class="ya">Ya</label><label for="q9" class="batal">Batal</label></div>
+    </li>
+    <li class="mbr m10">
+      <div class="baris"><span class="avatar a10">M</span><div><b>Maya Sari</b><small>Bergabung 10 Des 2026</small></div><span class="badge proses">Baru</span><label for="q10" class="keluar">Keluarkan</label></div>
+      <div class="konfirm"><span>Keluarkan <b>Maya Sari</b> dari komunitas?</span><label for="x10" class="ya">Ya</label><label for="q10" class="batal">Batal</label></div>
+    </li>
+  </ul>
+</section>
+
+<!-- ========== dashboard pengelola ========== -->
+<section id="kdash" class="page">
+  <header>
+    <img class="bulat" src="img/bandungkomunitas.jpg" alt="">
+    <div><b>Halo, Pengelola!</b><small>Buat Bandung Bersih Group ✓</small></div>
+    <span class="ikon">🔔</span>
+  </header>
+  <div class="kondisi kom">
+    <span>Komunitas Anda</span>
+    <h1><span class="jml"></span> Anggota</h1>
+    <small>Aktif bulan ini &nbsp;|&nbsp; Kota Bandung</small>
+  </div>
+  <div class="ringkas">
+    <div><b class="jml"></b><small>Anggota</small></div>
+    <div><b>3</b><small>Kegiatan</small></div>
+    <div><b>14</b><small>Postingan</small></div>
+  </div>
+  <h4>Menu Pengelola</h4>
+  <div class="menu">
+    <a href="#kpost"><i>✍️</i>Buat<br>Postingan</a>
+    <a href="#kkeg"><i>📅</i>Buat<br>Kegiatan</a>
+    <a href="#kanggota"><i>👥</i>Kelola<br>Anggota</a>
+    <a href="#kkegiatan"><i>📆</i>Daftar<br>Kegiatan</a>
+  </div>
+  <h4>Postingan Terakhir <a href="#kpost">+ Baru</a></h4>
+  <article>
+    <div class="akun"><img class="bulat" src="img/bandungkomunitas.jpg" alt=""><div><b>Buat Bandung bersih Group</b><small>7 Jam lalu</small></div></div>
+    <p>Setiap hari sungai mengalir memberikan kehidupan bagi manusia, hewan, dan tumbuhan. <a>#JagaSungai</a></p>
+    <div class="aksi"><span>♡ 312</span><span>💬 48</span></div>
+  </article>
+  <h4>Kegiatan Mendatang <a href="#kkegiatan">Lihat Semua ›</a></h4>
+  <div class="kartu berita">
+    <img src="img/OIP.webp" alt="">
+    <div><b>Aksi Bersih sungai sambut Tahun baru</b><small>31 Des 2026 · 07.00</small><small class="badge proses">Akan datang</small></div>
+  </div>
+</section>
+
+<!-- ========== buat postingan ========== -->
+<section id="kpost" class="page">
+  <h3><a href="#kdash">←</a>Buat Postingan</h3>
+  <div class="akun"><img class="bulat" src="img/bandungkomunitas.jpg" alt=""><div><b>Buat Bandung bersih Group</b><small>Memposting sebagai komunitas</small></div></div>
+  <form action="#kdone">
+    <h4>✍️ Isi Postingan</h4>
+    <textarea class="pilih" rows="5" required placeholder="Apa yang ingin Anda bagikan kepada warga?"></textarea>
+    <h4>🖼 Foto (opsional)</h4>
+    <input class="pilih" type="file" accept="image/*">
+    <h4>🏷 Topik</h4>
+    <select class="pilih" required>
+      <option value="">Pilih topik</option>
+      <option>#PeduliLingkungan</option>
+      <option>#JagaSungai</option>
+      <option>#KerjaBakti</option>
+      <option>#EdukasiSampah</option>
+    </select>
+    <button class="btn">➤ Posting Sekarang</button>
+  </form>
+</section>
+
+<!-- ========== buat kegiatan ========== -->
+<section id="kkeg" class="page">
+  <h3><a href="#kdash">←</a>Buat Kegiatan</h3>
+  <form action="#kdone">
+    <h4>📌 Nama Kegiatan</h4>
+    <input class="pilih" required placeholder="Contoh: Aksi bersih sungai">
+    <h4>📅 Tanggal &amp; Jam</h4>
+    <div class="dua">
+      <input class="pilih" type="date" required>
+      <input class="pilih" type="time" required>
+    </div>
+    <h4>📍 Lokasi</h4>
+    <input class="pilih" required placeholder="Tulis lokasi kegiatan">
+    <h4>👥 Kuota Peserta</h4>
+    <input class="pilih" type="number" min="1" placeholder="Contoh: 50">
+    <h4>📄 Deskripsi</h4>
+    <textarea class="pilih" rows="3" placeholder="Jelaskan kegiatan, apa yang perlu dibawa, dsb."></textarea>
+    <button class="btn">➤ Publikasikan Kegiatan</button>
+  </form>
+</section>
+
+<!-- ========== daftar kegiatan ========== -->
+<section id="kkegiatan" class="page">
+  <h3><a href="#kdash">←</a>Kegiatan Komunitas</h3>
+  <a class="btn" href="#kkeg">＋ Buat Kegiatan Baru</a>
+  <div class="kartu berita">
+    <img src="img/OIP.webp" alt="">
+    <div><b>Aksi Bersih sungai sambut Tahun baru</b><small>31 Des 2026 · 07.00</small><small>👥 42 peserta terdaftar</small><small class="badge proses">Akan datang</small></div>
+  </div>
+  <div class="kartu berita">
+    <img src="img/kegiatan.jpg" alt="">
+    <div><b>Kerja bakti Sungai Citarum</b><small>13 Des 2026 · 06.30</small><small>👥 87 peserta</small><small class="badge selesai">Selesai</small></div>
+  </div>
+  <div class="kartu berita">
+    <img src="img/cara-mengatasi-pencemaran-air.jpg" alt="">
+    <div><b>Edukasi sampah plastik</b><small>28 Nov 2026 · 09.00</small><small>👥 35 peserta</small><small class="badge selesai">Selesai</small></div>
+  </div>
+</section>
+
+<!-- ========== profil komunitas ========== -->
+<section id="kprofil" class="page">
+  <span class="ikon kanan">⚙️</span>
+  <img class="pp" src="img/bandungkomunitas.jpg" alt="">
+  <h2>Buat Bandung Bersih</h2>
+  <p class="c kecil">bandungbersih@komunitas.id</p>
+  <div class="level">
+    <div><b>Status Komunitas</b><h2>Terverifikasi ✓</h2><small>Kota Bandung · sejak 2026</small></div>
+  </div>
+  <ul class="ikonprofil">
+    <li><a href="#kanggota">👥 Kelola Anggota</a></li>
+    <li><a href="#kkegiatan">📆 Kegiatan Komunitas</a></li>
+    <li><a href="#kpost">✍️ Buat Postingan</a></li>
+    <li><a href="#login">↪ Keluar</a></li>
+  </ul>
+  <img class="dasar" src="img/ombak.png" alt="">
+</section>
+
+<!-- ========== berhasil (posting / kegiatan) ========== -->
+<section id="kdone" class="page">
+  <h2>✅ Berhasil dikirim</h2>
+  <p class="c">Postingan / kegiatan Anda akan tampil bagi warga.</p>
+  <a class="btn" href="#kdash">Kembali ke Dashboard</a>
+  <a class="btn putih" href="#kpost">Buat Lagi</a>
+</section>
+
+<!-- ========== navigasi warga ========== -->
+<nav class="wnav">
+  <a href="#home">🏠<br>Home</a>
+  <a href="#peta">📍<br>Peta</a>
+  <a href="#komunitas">👥<br>Komunitas</a>
+  <a href="#profil">👤<br>Profil</a>
+</nav>
+
+<!-- ========== navigasi pengelola komunitas ========== -->
+<nav class="knav">
+  <a href="#kdash">🏠<br>Beranda</a>
+  <a href="#kkegiatan">📆<br>Kegiatan</a>
+  <a href="#kanggota">👥<br>Anggota</a>
+  <a href="#kprofil">👤<br>Profil</a>
+</nav>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
